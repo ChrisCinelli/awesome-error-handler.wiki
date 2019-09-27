@@ -1,12 +1,12 @@
 
-Q) You seem to use a lot of modules in `awesome-error-handler` and they pull tons of stuff that should not be there in prod as it will affect app performance and stability.
+_Q) You seem to use a lot of modules in `awesome-error-handler` and they pull tons of stuff that should not be there in prod as it will affect app performance and stability._
 
 A) Did you look at the [`package.json`](https://github.com/ChrisCinelli/awesome-error-handler/blob/master/package.json)?
 I wrote about [other art and resources](https://github.com/ChrisCinelli/awesome-error-handler#other-art-and-resources) in the `README.md`. Things for inspiration and to keep in mind. But most of them are not used.
 
 
 
-Q) Why do you use `async_hooks`? `async_hooks` based domain module use uncaughtException to handle domain errors and this is so bad as it should always exist the process...
+_Q) Why do you use `async_hooks`? `async_hooks` based domain module use uncaughtException to handle domain errors and this is so bad as it should always exist the process..._
 
 A) First let's talk about `async_hooks`
 
@@ -40,7 +40,7 @@ So I understand that when there is an async exceptions of a type that the develo
 
 
 
-Q) This module should be only active as a middleware on a development because even a simple require may active all those modules hooks... Is not that bad for production?
+_Q) This module should be only active as a middleware on a development because even a simple require may active all those modules hooks... Is not that bad for production?_
 
 A) I would like to make of `awesome-error-handler` a middleware module that wraps `awesome-error-handler` that is ready for *BOTH* development and production.  I did not have the time to write in the README the strategy and the difference between development and production mode. The behavior is quite different. In short: in production you want to log the full stack of the error, show a user friendly error or redirect the user to an error page and probably like we talked above, shut down the process.
 
