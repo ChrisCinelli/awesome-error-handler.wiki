@@ -1,25 +1,9 @@
-. For example async_hooks based domain module use uncaughtException to handle domain errors and this is so bad as it should always exist the process
-here’s native implementation of nodejs domain which is already based on async_hooks  https://github.com/nodejs/node/blob/master/lib/domain.js
-lib/domain.js
-```
-// Copyright Joyent, Inc. and other Node contributors.
-//
-// Permission is hereby granted, free of charge, to any person obtaining a
-// copy of this software and associated documentation files (the
-Show more
-<https://github.com/nodejs/node|nodejs/node>nodejs/node | Added by a bot
-
-basically the module should be sitting somewhere in dev middleware
-even a simple require may active all those modules hooks
-BTW: your github link is broken in the module
-
-
-You bring up so many things that deserve some comments... :wink:
 
 Q) You seem to use a lot of modules in `awesome-error-handler` and they pull tons of stuff that should not be there in prod as it will affect app performance and stability.
 
 A) Did you look at the [`package.json`](https://github.com/ChrisCinelli/awesome-error-handler/blob/master/package.json)?
 I wrote about [other art and resources](https://github.com/ChrisCinelli/awesome-error-handler#other-art-and-resources) in the `README.md`. Things for inspiration and to keep in mind. But most of them are not used.
+
 
 
 Q) Why do you use `async_hooks`? `async_hooks` based domain module use uncaughtException to handle domain errors and this is so bad as it should always exist the process...
@@ -35,7 +19,6 @@ I wrote that today if you wanted to manage async trace you would use it but I am
 These are all super useful feature in the development cycle. Once I though what `trycatch` was doing was ugly but it has always simply just worked for me.
 
 I understood that `async_hook` is the actual real possible replacement of domains.  But I am not sure what the practical advantages are yet.  For sure `trycatch` is currently not wrapping promises and [`long-promise `](https://github.com/mvaldesdeleon/long-promise) seems a good implementation for long stack traces in promises based on `async_hook`. I think that it should be integrated with `trycatch` so `async_hook` can actually made it in the code.
-
 
 When you says *"async_hooks based domain module use uncaughtException to handle domain errors  and this is so bad"*, I think we need to make more clear what is going on.  It is not intercepting `uncaughtException` that is bad in itself. What it is really bad is leaving the process running if an exception is not properly handled because some resources may be left in an inconsistent state. And that can cause memory leaks and all other kind of resources' leaks, etc.
 
@@ -54,6 +37,7 @@ try {
 Good luck to be able to find about an error in the sync function call ☹️.
 
 So I understand that when there is an async exceptions of a type that the developer does not know how to handle, the process should be shut down and a new one should be started by the cluster in production. That can still happen but it is probably ok, to have the error bubble to the middleware, capture the trace, log it and THEN shut down the process. That will make finding errors in production so much easier!
+
 
 
 Q) This module should be only active as a middleware on a development because even a simple require may active all those modules hooks... Is not that bad for production?
